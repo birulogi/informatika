@@ -1,102 +1,289 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <title>UJIAN PRAKTIK INFORMATIKA</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UJIAN PRAKTIK INFORMATIKA — KEJAR METAL</title>
   <link rel="stylesheet" href="styles.css" />
-  </head>
+</head>
 <body>
-  <div class="page-wrapper">
-    <h1 class="title">KEJAR 1 12_1</h1>
-    <h2>Anggota</h2>
-    <!-- Kontainer utama untuk mengatur tata letak grid -->
-    <div class="grid-container">
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
 
+  <div class="page-wrapper">
+    <!-- HERO METAL BANNER -->
+    <header class="metal-hero">
+      <div class="hero-badge-row">
+        <div class="emblem-ring">
+          <img src="assets/metal-emblem.jpg" alt="KEJAR Metal Emblem" />
+        </div>
+      </div>
+      <div class="kicker-tag">UJIAN PRAKTIK INFORMATIKA • SMA KP BALEENDAH • T.A. 2026-2027</div>
+      <h1 class="title">KEJAR</h1>
+      <p class="subtitle">PASJ Performa Metal Portal — 6 Anggota Arena</p>
+    </header>
+
+    <!-- STAGE MULTIMEDIA SHOWCASE: VIDEO & AUDIO AMP -->
+    <section class="media-deck" aria-label="Stage Video and Audio Console">
+      <div class="steel-panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span class="live-dot"></span>
+            STAGE VISUAL // METAL-STAGE.WEBM
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:#94a3b8;">HD LOOP</span>
+        </div>
+        <div class="video-frame">
+          <video
+            id="stageVideo"
+            src="assets/metal-stage.webm"
+            poster="assets/hero-stage.jpg"
+            autoplay
+            loop
+            muted
+            playsinline
+            controls
+          ></video>
+        </div>
+        <div class="video-caption">
+          <span>VISUAL: CONCERT STAGE + LIGHTNING + EMBERS</span>
+          <span>140 BPM SYNC</span>
+        </div>
+      </div>
+
+      <div class="steel-panel amp-console">
+        <div>
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="live-dot"></span>
+              GUITAR AMP // SOUND DECK
+            </div>
+            <span id="ampStatus" style="font-family:var(--font-mono);font-size:11px;color:#fbbf24;">STANDBY</span>
+          </div>
+
+          <div class="amp-screen">
+            <div class="amp-track">
+              <span>TRACK: METAL_RIFF_140BPM.WAV</span>
+              <span>DIST: 100%</span>
+            </div>
+            <div class="eq-bars" id="eqBars"></div>
+          </div>
+        </div>
+
+        <audio id="metalAudio" src="assets/metal-riff.wav" loop preload="auto"></audio>
+
+        <div class="amp-controls">
+          <button type="button" class="btn-metal" id="ampToggleBtn">PLAY METAL RIFF</button>
+          <label class="vol-wrap">
+            VOL
+            <input type="range" id="ampVolume" min="0" max="1" step="0.05" value="0.75" />
+          </label>
+        </div>
+
+        <div class="sfx-row">
+          <button type="button" class="btn-metal btn-steel" id="btnPowerChord">SFX: POWER CHORD</button>
+          <button type="button" class="btn-metal btn-steel" id="btnClang">SFX: ANVIL CLANG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 ANGGOTA SECTION -->
+    <div class="metal-divider">
+      <span>ANGGOTA 1 – 6 // PILIH AKUN LOGIN</span>
+    </div>
+
+    <main class="grid-container" aria-label="Daftar 6 Anggota">
       <!-- Profil 1 -->
       <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-            <td>
-              <span class="ghibli-ornament">🌱 🍃 ✨</span>
-              <h3>1. Vanny</h3>
-              <img src="https://drive.google.com/thumbnail?id=1YEEmiKtzMapYV-eDP81E6N0Dq1xq-H_A&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-              <a href="vanny.html" class="enter-btn">✦ Enter Profile ✦</a>
-            </td>
-          </tr>
-        </table>
+        <a href="anggota1.html">
+          <span class="member-num">ANGGOTA #01</span>
+          <div class="avatar-frame">
+            <img src="assets/avatar-1.jpg" alt="Anggota 1" />
+          </div>
+          <h3>1. Anggota 1</h3>
+          <div class="member-role">LEAD GUITARIST</div>
+          <div class="member-tagline">Shredding riffs at 140 BPM</div>
+          <div class="enter-pill">LOGIN ANGGOTA 1 &rarr;</div>
+        </a>
       </div>
 
       <!-- Profil 2 -->
       <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-            <td>
-              <span class="ghibli-ornament">🌿 🌼 ✨</span>
-              <h3>2. Anggota 2</h3>
-              <img src="https://drive.google.com/thumbnail?id=&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-              <a href="2.html" class="enter-btn">✦ Enter Profile ✦</a>
-            </td>
-          </tr>
-        </table>
+        <a href="anggota2.html">
+          <span class="member-num">ANGGOTA #02</span>
+          <div class="avatar-frame">
+            <img src="assets/avatar-2.jpg" alt="Anggota 2" />
+          </div>
+          <h3>2. Anggota 2</h3>
+          <div class="member-role">RHYTHM RIFF MASTER</div>
+          <div class="member-tagline">Heavy palm-mute distortion forge</div>
+          <div class="enter-pill">LOGIN ANGGOTA 2 &rarr;</div>
+        </a>
       </div>
 
       <!-- Profil 3 -->
       <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-            <td>
-              <span class="ghibli-ornament">🍀 ☁️ ✨</span>
-              <h3>3. Anggota 3</h3>
-              <img src="https://drive.google.com/thumbnail?id=&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-              <a href="3.html" class="enter-btn">✦ Enter Profile ✦</a>
-            </td>
-          </tr>
-        </table>
+        <a href="anggota3.html">
+          <span class="member-num">ANGGOTA #03</span>
+          <div class="avatar-frame">
+            <img src="assets/avatar-3.jpg" alt="Anggota 3" />
+          </div>
+          <h3>3. Anggota 3</h3>
+          <div class="member-role">SUB-BASS THUNDER</div>
+          <div class="member-tagline">Low-end seismic stage resonance</div>
+          <div class="enter-pill">LOGIN ANGGOTA 3 &rarr;</div>
+        </a>
       </div>
 
       <!-- Profil 4 -->
       <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-            <td>
-              <span class="ghibli-ornament">🌾 🌸 ✨</span>
-              <h3>4. Anggota 4</h3>
-              <img src="https://drive.google.com/thumbnail?id=&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-              <a href="4.html" class="enter-btn">✦ Enter Profile ✦</a>
-            </td>
-          </tr>
-        </table>
+        <a href="anggota4.html">
+          <span class="member-num">ANGGOTA #04</span>
+          <div class="avatar-frame">
+            <img src="assets/avatar-4.jpg" alt="Anggota 4" />
+          </div>
+          <h3>4. Anggota 4</h3>
+          <div class="member-role">LEAD VOCALIST</div>
+          <div class="member-tagline">High-voltage anthem vocals</div>
+          <div class="enter-pill">LOGIN ANGGOTA 4 &rarr;</div>
+        </a>
       </div>
 
       <!-- Profil 5 -->
       <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-            <td>
-              <span class="ghibli-ornament">🌱 🦋 ✨</span>
-              <h3>5.Anggota 5</h3>
-              <img src="https://drive.google.com/thumbnail?id=&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-              <a href=5.html" class="enter-btn">✦ Enter Profile ✦</a>
-            </td>
-          </tr>
-        </table>
+        <a href="anggota5.html">
+          <span class="member-num">ANGGOTA #05</span>
+          <div class="avatar-frame">
+            <img src="assets/avatar-5.jpg" alt="Anggota 5" />
+          </div>
+          <h3>5. Anggota 5</h3>
+          <div class="member-role">SYNTH &amp; SOLOIST</div>
+          <div class="member-tagline">Neon steel &amp; dark harmonic solos</div>
+          <div class="enter-pill">LOGIN ANGGOTA 5 &rarr;</div>
+        </a>
       </div>
 
       <!-- Profil 6 -->
       <div class="profile-card">
-        <table class="profile-table">
-          <tr>
-            <td>
-              <span class="ghibli-ornament">🍃 🌻 ✨</span>
-              <h3>6. Anggota 6</h3>
-              <img src="https://drive.google.com/thumbnail?id=&sz=w100" alt="Gambar dari Google Drive" style="max-width: 100%; height: auto;">
-              <a href="6.html" class="enter-btn">✦ Enter Profile ✦</a>
-            </td>
-          </tr>
-        </table>
+        <a href="anggota6.html">
+          <span class="member-num">ANGGOTA #06</span>
+          <div class="avatar-frame">
+            <img src="assets/avatar-6.jpg" alt="Anggota 6" />
+          </div>
+          <h3>6. Anggota 6</h3>
+          <div class="member-role">DOUBLE-KICK DRUMMER</div>
+          <div class="member-tagline">Relentless blast-beat percussion</div>
+          <div class="enter-pill">LOGIN ANGGOTA 6 &rarr;</div>
+        </a>
       </div>
+    </main>
 
-    </div>
+    <footer class="metal-footer">
+      KEJAR • HEAVY METAL EDITION • ANGGOTA 1 – 6 PORTAL
+    </footer>
   </div>
+
+  <script>
+    // 1. Partikel Bara Api Metal
+    (function () {
+      const canvas = document.getElementById("emberCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const sparks = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vy: 0.6 + Math.random() * 1.9,
+        vx: (Math.random() - 0.5) * 0.7,
+        r: 1.0 + Math.random() * 2.4,
+        alpha: 0.35 + Math.random() * 0.65,
+        hot: Math.random() > 0.55
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of sparks) {
+          s.y -= s.vy;
+          s.x += s.vx + Math.sin(s.y * 0.015) * 0.35;
+          if (s.y < -12) {
+            s.y = h + 12;
+            s.x = Math.random() * w;
+          }
+          ctx.save();
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.hot ? "#fbbf24" : "#ef4444";
+          ctx.shadowColor = s.hot ? "#f97316" : "#dc2626";
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    // 2. Guitar Amp Audio Deck & SFX
+    const metalAudio = document.getElementById("metalAudio");
+    const ampToggleBtn = document.getElementById("ampToggleBtn");
+    const ampVolume = document.getElementById("ampVolume");
+    const ampStatus = document.getElementById("ampStatus");
+    const eqBars = document.getElementById("eqBars");
+
+    const bars = Array.from({ length: 18 }, () => {
+      const el = document.createElement("div");
+      el.className = "eq-bar";
+      eqBars.appendChild(el);
+      return el;
+    });
+
+    metalAudio.volume = parseFloat(ampVolume.value);
+    ampVolume.addEventListener("input", () => {
+      metalAudio.volume = parseFloat(ampVolume.value);
+    });
+
+    let eqTimer = null;
+    function setEq(active) {
+      if (eqTimer) clearInterval(eqTimer);
+      if (!active) {
+        bars.forEach((b) => (b.style.height = "16%"));
+        return;
+      }
+      eqTimer = setInterval(() => {
+        bars.forEach((b, i) => {
+          b.style.height = 22 + Math.floor(Math.random() * 75 * (i % 2 === 0 ? 1 : 0.85)) + "%";
+        });
+      }, 110);
+    }
+
+    ampToggleBtn.addEventListener("click", () => {
+      if (metalAudio.paused) {
+        metalAudio.play().then(() => {
+          ampToggleBtn.textContent = "PAUSE RIFF";
+          ampStatus.textContent = "PLAYING // 140 BPM";
+          setEq(true);
+        }).catch(() => {});
+      } else {
+        metalAudio.pause();
+        ampToggleBtn.textContent = "PLAY METAL RIFF";
+        ampStatus.textContent = "STANDBY";
+        setEq(false);
+      }
+    });
+
+    document.getElementById("btnPowerChord").addEventListener("click", () => {
+      new Audio("assets/power-chord.wav").play().catch(() => {});
+    });
+    document.getElementById("btnClang").addEventListener("click", () => {
+      new Audio("assets/metal-clang.wav").play().catch(() => {});
+    });
+  </script>
 </body>
 </html>
