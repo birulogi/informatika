@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Dasbor — Anggota 1 | KEJAR Metal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="portal-body">
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <!-- HALAMAN LOGIN -->
+  <div class="login-box" id="loginSection">
+    <div class="login-member-header">
+      <div class="avatar-frame">
+        <img src="assets/avatar-1.jpg" alt="Anggota 1" />
+      </div>
+      <h2>Anggota 1</h2>
+      <div class="login-role">ANGGOTA #01 • LEAD GUITARIST</div>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Masukkan: anggota1" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Masukkan: metal1" required />
+        <label class="show-pass">
+          <input type="checkbox" id="togglePassword" /> Tampilkan password
+        </label>
+      </div>
+      <button type="submit" class="btn-metal btn-login">Masuk ke Stage</button>
+      <p id="pesan"></p>
+    </form>
+
+    <a href="index.html" class="back-link">&larr; Kembali ke Halaman Utama</a>
+  </div>
+
+  <!-- HALAMAN DASBOR -->
+  <div class="dashboard-container" id="dashboardSection">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="assets/avatar-1.jpg" alt="Anggota 1" />
+        <h3>DASBOR // Anggota 1</h3>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-metal btn-steel">Beranda</a>
+        <button class="btn-metal" id="logoutBtn">Keluar</button>
+      </div>
+    </nav>
+
+    <main class="dashboard-content">
+      <div class="welcome-card">
+        <div class="avatar-frame" style="width:88px;height:88px;flex-shrink:0;">
+          <img src="assets/avatar-1.jpg" alt="Anggota 1" />
+        </div>
+        <div>
+          <h2>Selamat datang, <span id="userDisplay">Anggota 1</span>!</h2>
+          <p style="color:var(--ember);font-family:var(--font-mono);font-size:12px;margin-bottom:4px;">ANGGOTA #01 • LEAD GUITARIST</p>
+          <p>Shredding riffs at 140 BPM</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h4>Surat Lamaran Pekerjaan</h4>
+          <a href="https://docs.google.com/document/d/1wb_uq2GfSogM1w9rh9sZA-p0ltWtUtWdTYAIzygWoqU/edit?usp=sharing">Lihat Surat Lamaran Pekerjaan</a>
+        </div>
+        <div class="stat-card">
+          <h4>Daftar Riwayat Hidup</h4>
+          <a href="https://docs.google.com/presentation/d/126dGv2ULMzbG3YB2YuDlB5ajYQKW7mVrFUALJae5F_M/edit?usp=sharing" target="_blank" rel="noopener">Lihat Daftar Riwayat Hidup</a>
+        </div>
+        <div class="stat-card">
+          <h4>Pendapatan</h4>
+          <p>Lihat Tabel</p>
+        </div>
+      </div>
+
+      <section class="media-deck" aria-label="Dashboard Metal Media">
+        <div class="steel-panel">
+          <div class="panel-head">
+            <div class="panel-title"><span class="live-dot"></span>STAGE VISUAL</div>
+          </div>
+          <div class="video-frame">
+            <video src="assets/metal-stage.webm" poster="assets/hero-stage.jpg" autoplay loop muted playsinline controls></video>
+          </div>
+        </div>
+        <div class="steel-panel amp-console">
+          <div>
+            <div class="panel-head">
+              <div class="panel-title"><span class="live-dot"></span>METAL AMP</div>
+              <span id="ampStatus" style="font-family:var(--font-mono);font-size:11px;color:#fbbf24;">STANDBY</span>
+            </div>
+            <div class="amp-screen">
+              <div class="amp-track"><span>METAL_RIFF_140BPM.WAV</span><span>DIST: 100%</span></div>
+              <div class="eq-bars" id="eqBars"></div>
+            </div>
+          </div>
+          <audio id="metalAudio" src="assets/metal-riff.wav" loop preload="auto"></audio>
+          <div class="amp-controls">
+            <button type="button" class="btn-metal" id="ampToggleBtn">PLAY METAL RIFF</button>
+            <label class="vol-wrap">VOL <input type="range" id="ampVolume" min="0" max="1" step="0.05" value="0.75" /></label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SCRIPT LOGIN & DASBOR ANGGOTA 1 -->
+  <script>
+    const AKUN_USERNAME = "anggota1";
+    const AKUN_PASSWORD = "metal1";
+    const STORAGE_KEY = "loggedInUser_anggota1";
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const loginForm = document.getElementById("loginForm");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const pesan = document.getElementById("pesan");
+    const userDisplay = document.getElementById("userDisplay");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function tampilkanDasbor(username) {
+      document.body.classList.remove("portal-body");
+      loginSection.style.display = "none";
+      dashboardSection.style.display = "flex";
+      userDisplay.textContent = "Anggota 1 (" + username + ")";
+    }
+
+    function tampilkanLogin() {
+      document.body.classList.add("portal-body");
+      dashboardSection.style.display = "none";
+      loginSection.style.display = "block";
+      loginForm.reset();
+      pesan.textContent = "";
+    }
+
+    // Cek sesi login tersimpan
+    const savedUser = localStorage.getItem(STORAGE_KEY);
+    if (savedUser === AKUN_USERNAME) {
+      tampilkanDasbor(savedUser);
+    }
+
+    // Tampilkan / sembunyikan password
+    togglePassword.addEventListener("change", function () {
+      passwordInput.type = this.checked ? "text" : "password";
+    });
+
+    // Proses Login
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = usernameInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+
+      if (username === AKUN_USERNAME && password === AKUN_PASSWORD) {
+        localStorage.setItem(STORAGE_KEY, username);
+        new Audio("assets/power-chord.wav").play().catch(() => {});
+        tampilkanDasbor(username);
+      } else {
+        pesan.style.color = "#f87171";
+        pesan.textContent = "AKSES DITOLAK! Username atau password salah.";
+      }
+    });
+
+    // Proses Logout
+    logoutBtn.addEventListener("click", function () {
+      new Audio("assets/metal-clang.wav").play().catch(() => {});
+      localStorage.removeItem(STORAGE_KEY);
+      tampilkanLogin();
+    });
+
+    // Audio Amp Dasbor
+    const metalAudio = document.getElementById("metalAudio");
+    const ampToggleBtn = document.getElementById("ampToggleBtn");
+    const ampVolume = document.getElementById("ampVolume");
+    const ampStatus = document.getElementById("ampStatus");
+    const eqBars = document.getElementById("eqBars");
+    const bars = Array.from({ length: 18 }, () => {
+      const el = document.createElement("div");
+      el.className = "eq-bar";
+      eqBars.appendChild(el);
+      return el;
+    });
+    metalAudio.volume = parseFloat(ampVolume.value);
+    ampVolume.addEventListener("input", () => (metalAudio.volume = parseFloat(ampVolume.value)));
+    let eqTimer = null;
+    ampToggleBtn.addEventListener("click", () => {
+      if (metalAudio.paused) {
+        metalAudio.play().then(() => {
+          ampToggleBtn.textContent = "PAUSE RIFF";
+          ampStatus.textContent = "PLAYING // 140 BPM";
+          eqTimer = setInterval(() => bars.forEach((b) => (b.style.height = 20 + Math.random() * 75 + "%")), 110);
+        }).catch(() => {});
+      } else {
+        metalAudio.pause();
+        ampToggleBtn.textContent = "PLAY METAL RIFF";
+        ampStatus.textContent = "STANDBY";
+        clearInterval(eqTimer);
+        bars.forEach((b) => (b.style.height = "16%"));
+      }
+    });
+
+    // Partikel Bara Api
+    (function () {
+      const canvas = document.getElementById("emberCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const sparks = Array.from({ length: 45 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vy: 0.6 + Math.random() * 1.8, vx: (Math.random() - 0.5) * 0.6,
+        r: 1 + Math.random() * 2.2, hot: Math.random() > 0.5
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of sparks) {
+          s.y -= s.vy; s.x += s.vx;
+          if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+          ctx.fillStyle = s.hot ? "#fbbf24" : "#ef4444";
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+  </script>
+</body>
+</html>
